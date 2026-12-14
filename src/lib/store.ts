@@ -103,7 +103,7 @@ class FileStore implements Store {
     return (await this.read()).rsvps.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
   async uploadImage(file: File) {
-    const dir = path.join(process.cwd(), "public", "uploads");
+    const dir = path.join(path.dirname(this.file), "uploads");
     await fs.mkdir(dir, { recursive: true });
     const name = `${Date.now()}-${newId().slice(0, 8)}.${extOf(file)}`;
     await fs.writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
