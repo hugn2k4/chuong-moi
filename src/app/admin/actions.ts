@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
 import { getStore, newId } from "@/lib/store";
-import { DEFAULT_TEMPLATES, GROUPS, groupInfo, slugify } from "@/lib/personalize";
+import { DEFAULT_TEMPLATES, TEMPLATE_SECTIONS, groupInfo, slugify } from "@/lib/personalize";
 import type { EventSettings, GroupKey, Guest, Templates } from "@/lib/types";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -68,7 +68,7 @@ export async function setSent(id: string, sent: boolean) {
 export async function saveTemplates(form: FormData) {
   await requireAdmin();
   const t = {} as Templates;
-  for (const { key } of GROUPS) {
+  for (const { key } of TEMPLATE_SECTIONS) {
     t[key] = {
       headline: str(form, `${key}.headline`) || DEFAULT_TEMPLATES[key].headline,
       invitation: str(form, `${key}.invitation`) || DEFAULT_TEMPLATES[key].invitation,

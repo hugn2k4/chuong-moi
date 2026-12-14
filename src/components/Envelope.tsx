@@ -77,7 +77,7 @@ export default function Envelope({ addressee, greeting, headline }: Props) {
 
       <div className="relative flex h-full flex-col items-center justify-between py-[8vh]">
         <div className="flex flex-col items-center gap-1 text-center">
-          <p className="font-mono text-[11px] tracking-[0.08em] text-xanh">v4.0 · {SITE.cohort} · {SITE.years}</p>
+          <p className="font-mono text-[11px] tracking-[0.08em] text-xanh">{SITE.cohort} · {SITE.years}</p>
           <h1 className="font-serif text-5xl italic">{SITE.title}</h1>
           <p className="font-tay text-[21px] text-xanh">lễ tốt nghiệp của Hùng</p>
         </div>
@@ -108,7 +108,6 @@ export default function Envelope({ addressee, greeting, headline }: Props) {
             <path d="M2 212 L118 128 M318 212 L202 128" fill="none" stroke="rgba(120,100,70,.16)" />
           </svg>
           <div className="absolute inset-x-0 bottom-2 z-[4] text-center">
-            <p className="text-[10px] tracking-[0.24em] text-muc-nhat">KÍNH GỬI</p>
             <p className="font-tay text-[26px]">{addressee}</p>
           </div>
           <div className="absolute right-4 top-[92px] z-[4] flex h-[54px] w-[44px] rotate-[5deg] items-center justify-center bg-xanh" style={{ outline: "3px dotted #F3ECDD", outlineOffset: -2 }}>

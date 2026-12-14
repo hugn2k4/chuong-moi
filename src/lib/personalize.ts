@@ -1,4 +1,4 @@
-import type { EventSettings, GroupKey, Guest, Template, Templates } from "./types";
+import type { EventSettings, GroupKey, Guest, Template, TemplateKey, Templates } from "./types";
 
 export const GROUPS: { key: GroupKey; label: string; self: string; recipient: string }[] = [
   { key: "gia-dinh", label: "Gia đình (bố mẹ, anh chị em)", self: "con", recipient: "Bố Mẹ" },
@@ -7,12 +7,24 @@ export const GROUPS: { key: GroupKey; label: string; self: string; recipient: st
   { key: "ban-be", label: "Bạn bè", self: "mình", recipient: "bạn" },
 ];
 
+export const TEMPLATE_SECTIONS: { key: TemplateKey; label: string }[] = [
+  { key: "chung", label: "Thư mời chung (gửi tất cả mọi người)" },
+  ...GROUPS.map((g) => ({ key: g.key as TemplateKey, label: g.label })),
+];
+
 export const groupInfo = (key: GroupKey) => GROUPS.find((g) => g.key === key) ?? GROUPS[2];
 
 const STUDY =
   "Sau bốn năm học tại Khoa Công nghệ Thông tin, Trường Đại học Công nghệ Kỹ thuật TP.HCM, {tu} sắp khép lại chặng đường sinh viên.";
 
 export const DEFAULT_TEMPLATES: Templates = {
+  chung: {
+    headline: "Trân trọng kính mời đến dự Lễ Tốt nghiệp của Hùng.",
+    invitation:
+      "Bốn năm ở Trường Đại học Công nghệ Kỹ thuật TP.HCM đã cho Hùng nhiều hơn một tấm bằng Công nghệ Thông tin: những người thầy tận tâm, những người bạn cùng thức trắng trước mỗi mùa thi, và một gia đình luôn lặng lẽ đứng phía sau. Ngày tốt nghiệp là trang cuối của chặng đường ấy, cũng là trang đầu của một chương mới. Hùng rất mong có mọi người ở bên trong khoảnh khắc này, bởi sự hiện diện của mọi người chính là món quà ý nghĩa nhất.",
+    thanks: "Trân trọng cảm ơn và hẹn gặp mọi người,",
+    chat: "Hùng gửi mọi người thư mời dự lễ tốt nghiệp. Mọi người mở xem và xác nhận tham dự giúp Hùng nhé:\n{link}",
+  },
   "gia-dinh": {
     headline: "{Tu} mời {ban} đến dự lễ tốt nghiệp của {tu}.",
     invitation: `${STUDY} {Tu} muốn mời {ban} đến dự Lễ Tốt nghiệp, để {ban} được thấy ngày mà {ban} đã chờ suốt bốn năm qua.`,
@@ -43,7 +55,7 @@ const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
 export type Voice = { self: string; recipient: string; displayName: string };
 
-export const GENERIC_VOICE: Voice = { self: "mình", recipient: "bạn", displayName: "bạn" };
+export const GENERIC_VOICE: Voice = { self: "Hùng", recipient: "bạn", displayName: "gia đình, thầy cô & bạn bè" };
 
 export function fill(text: string, v: Voice, extra: Record<string, string> = {}) {
   return text
@@ -56,7 +68,7 @@ export function fill(text: string, v: Voice, extra: Record<string, string> = {})
 }
 
 export function letterFor(guest: Guest | null, templates: Templates) {
-  const group: GroupKey = guest?.group ?? "ban-be";
+  const group: TemplateKey = guest?.group ?? "chung";
   const t: Template = templates[group] ?? DEFAULT_TEMPLATES[group];
   const voice: Voice = guest
     ? { self: guest.self, recipient: guest.recipient, displayName: guest.displayName }

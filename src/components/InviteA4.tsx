@@ -31,7 +31,7 @@ export default function InviteA4({ id, displayName, invitation, message, thanks,
 
       <div className="flex items-start justify-between">
         <div className="flex flex-col gap-1">
-          <p className="font-mono text-xs tracking-[0.08em] text-xanh">THƯ MỜI · v4.0 · {SITE.cohort} · {SITE.years.replace(/\s/g, "")}</p>
+          <p className="font-mono text-xs tracking-[0.08em] text-xanh">THƯ MỜI · {SITE.cohort} · {SITE.years.replace(/\s/g, "")}</p>
           <p className="font-serif italic" style={{ fontSize: 70, lineHeight: 1 }}>{SITE.title}</p>
         </div>
         <Seal size={78} id={`seal-a4-${id ?? "x"}`} style={{ transform: "rotate(10deg)", marginTop: 4 }} />

@@ -1,5 +1,5 @@
 import { getStore } from "@/lib/store";
-import { GROUPS } from "@/lib/personalize";
+import { TEMPLATE_SECTIONS } from "@/lib/personalize";
 import { saveEvent, saveTemplates } from "../../actions";
 
 const input = "h-11 rounded-xl border border-xanh-nhat bg-white px-3 text-[15px]";
@@ -57,7 +57,7 @@ export default async function SettingsPage() {
           <code>{"{ten}"}</code> cho tên trên thư, <code>{"{link}"}</code> cho link riêng (trong tin nhắn).
         </p>
         <form action={saveTemplates} className="flex flex-col gap-8">
-          {GROUPS.map((g) => (
+          {TEMPLATE_SECTIONS.map((g) => (
             <fieldset key={g.key} className="flex flex-col gap-3 border-t border-dashed border-xanh-nhat pt-5">
               <legend className="font-serif text-xl">{g.label}</legend>
               <label className="text-sm font-medium" htmlFor={`${g.key}.headline`}>Câu mời chính</label>

@@ -27,7 +27,9 @@ export type Template = {
   chat: string;
 };
 
-export type Templates = Record<GroupKey, Template>;
+/** Mẫu theo nhóm khách, cộng thêm mẫu "chung" cho thư mời gửi tất cả mọi người */
+export type TemplateKey = GroupKey | "chung";
+export type Templates = Record<TemplateKey, Template>;
 
 export type EventSettings = {
   dateText: string;

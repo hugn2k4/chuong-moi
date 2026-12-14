@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { brush, torn } from "@/lib/shapes";
-import { CHAPTERS, GRATITUDE, IMAGES, SITE, THANKS } from "@/lib/content";
+import { CHAPTERS, IMAGES, SITE } from "@/lib/content";
 import { calendarUrl, formatPhone } from "@/lib/personalize";
 import type { EventSettings } from "@/lib/types";
 import { Arrow, Seal, Sparkle } from "./Doodles";
@@ -53,10 +53,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
       </div>
 
       <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <div className="flex items-baseline gap-2">
-          <span className="font-serif text-[26px] italic">{SITE.title}</span>
-          <span className="font-mono text-[10px] text-xanh">v4.0</span>
-        </div>
+        <span className="font-serif text-[26px] italic">{SITE.title}</span>
         <a href="#buoi-le" className="flex h-10 items-center rounded-full bg-xanh px-4 text-[13px] font-medium text-giay">
           Buổi lễ
         </a>
@@ -75,7 +72,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
               <img src={IMAGES.cutout} alt={SITE.name} className="absolute inset-x-[8%] bottom-[2%] h-[112%] w-[84%] object-contain object-bottom" style={{ filter: "grayscale(1) sepia(1) hue-rotate(178deg) saturate(2.4) brightness(.85) contrast(1.15)" }} />
             )}
             <Sparkle className="absolute right-6 top-8" stroke="#F7F4EC" size={26} />
-            <span className="absolute -right-1 bottom-2 rotate-[5deg] bg-giay px-3 py-1.5 font-mono text-xs text-xanh shadow-md">v4.0 ✓ build ok</span>
+            <span className="absolute -right-1 bottom-2 rotate-[5deg] bg-giay px-3 py-1.5 font-mono text-xs text-xanh shadow-md">✓ build passed</span>
           </div>
         </div>
 
@@ -90,7 +87,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
 
           <Paper seed={1} className="relative flex flex-col gap-3.5 px-6 pb-7 pt-8">
             <Seal size={44} id="seal-card" className="absolute right-5 top-4" />
-            <p className="pr-12 font-tay text-[19px] text-xanh">gửi riêng {voice.displayName} ✦</p>
+            <p className="pr-12 font-tay text-[19px] text-xanh">{slug ? `gửi riêng ${voice.displayName}` : `gửi ${voice.displayName}`} ✦</p>
             <h2 className="font-serif text-[28px] leading-snug">{letter.headline}</h2>
             <p className="text-[15px] leading-relaxed text-muc/90">{letter.invitation}</p>
             {letter.message && <p className="bg-xanh-mo/70 px-4 py-3 font-tay text-[19px] leading-snug">{letter.message}</p>}
@@ -124,53 +121,6 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
           </section>
         )}
 
-        {/* Bảng điểm biết ơn */}
-        <section className="pb-12">
-          <Paper seed={2} className="flex flex-col gap-4 px-5 pb-7 pt-8">
-            <div className="text-center">
-              <p className="font-tay text-[19px] text-xanh">tặng Bố Mẹ ♡</p>
-              <p className="text-[11px] tracking-[0.14em] text-muc-nhat">BẢNG ĐIỂM BIẾT ƠN · {SITE.years.replace(/\s/g, "")}</p>
-              <h2 className="font-serif text-[27px]">Hai môn học lớn nhất</h2>
-            </div>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b-[1.5px] border-xanh text-left text-[11px] tracking-[0.12em] text-muc-nhat">
-                  <th scope="col" className="py-2 font-medium">HỌC PHẦN</th>
-                  <th scope="col" className="py-2 text-right font-medium">TÍN CHỈ</th>
-                  <th scope="col" className="py-2 text-right font-medium">ĐIỂM</th>
-                </tr>
-              </thead>
-              <tbody>
-                {GRATITUDE.map((g) => (
-                  <tr key={g.subject} className="border-b border-dashed border-xanh-nhat last:border-0">
-                    <th scope="row" className="py-3 text-left font-medium">
-                      {g.subject}
-                      {g.note && <span className="block font-tay text-base font-normal text-muc-nhat">{g.note}</span>}
-                    </th>
-                    <td className="py-3 text-right font-mono">{g.credits}</td>
-                    <td className="py-3 text-right font-serif text-[22px] text-xanh">{g.grade}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Paper>
-        </section>
-
-        {/* Cảm ơn */}
-        <section className="pb-12">
-          <h2 className="font-serif text-3xl">Cảm ơn nhiều lắm</h2>
-          <ul className="mt-3 flex flex-col gap-2.5 text-[15px]">
-            {THANKS.map((t) => (
-              <li key={t.who} className="flex items-baseline gap-3">
-                <span className="text-xanh">✦</span>
-                <span>
-                  <b className="font-semibold">{t.who}</b>
-                  {t.line && <> — {t.line}</>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
 
       {/* Buổi lễ */}

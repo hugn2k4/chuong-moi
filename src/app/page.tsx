@@ -1,7 +1,7 @@
 import Envelope from "@/components/Envelope";
 import InviteView from "@/components/InviteView";
 import { getStore } from "@/lib/store";
-import { letterFor } from "@/lib/personalize";
+import { GENERIC_VOICE, letterFor } from "@/lib/personalize";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,7 @@ export default async function GeneralInvite() {
   const letter = letterFor(null, templates);
   return (
     <>
-      <Envelope addressee="bạn" greeting="gửi bạn" headline={letter.headline} />
+      <Envelope addressee={GENERIC_VOICE.displayName} greeting="gửi mọi người" headline={letter.headline} />
       <InviteView slug={null} letter={letter} event={event} partySize={1} />
     </>
   );
