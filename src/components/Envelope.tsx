@@ -35,8 +35,8 @@ function SealHalf({ side, open }: { side: "l" | "r"; open: boolean }) {
         </defs>
         <path d={SEAL_PATH} fill={`url(#seal-${side})`} />
         <circle cx="40" cy="40" r="24" fill="none" stroke="rgba(60,10,8,0.28)" strokeWidth="1.5" />
-        <text x="41" y="47" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="600" fontSize="18" fill="#E9877D">LCH</text>
-        <text x="40" y="46" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="600" fontSize="18" fill="#6E1E19">LCH</text>
+        <text x="41" y="47" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="600" fontSize="18" fill="#E9877D">HCL</text>
+        <text x="40" y="46" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="600" fontSize="18" fill="#6E1E19">HCL</text>
       </svg>
     </div>
   );

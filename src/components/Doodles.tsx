@@ -10,8 +10,8 @@ export function Seal({ size = 80, id = "seal", className = "", style }: { size?:
       </defs>
       <path d="M40 4C58 3 74 14 76 32C79 50 70 70 52 76C34 81 12 74 6 56C0 38 8 12 26 7C31 5 35 4 40 4Z" fill={`url(#${id})`} />
       <circle cx="40" cy="40" r="24" fill="none" stroke="rgba(60,10,8,0.28)" strokeWidth="1.5" />
-      <text x="41" y="47" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="600" fontSize="18" fill="#E9877D">LCH</text>
-      <text x="40" y="46" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="600" fontSize="18" fill="#6E1E19">LCH</text>
+      <text x="41" y="47" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="600" fontSize="18" fill="#E9877D">HCL</text>
+      <text x="40" y="46" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="600" fontSize="18" fill="#6E1E19">HCL</text>
     </svg>
   );
 }
