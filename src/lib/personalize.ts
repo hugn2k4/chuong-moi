@@ -23,13 +23,13 @@ export const DEFAULT_TEMPLATES: Templates = {
     invitation:
       "Bốn năm ở Trường Đại học Công nghệ Kỹ thuật TP.HCM đã cho Hùng nhiều hơn một tấm bằng Công nghệ Thông tin: những người thầy tận tâm, những người bạn cùng thức trắng trước mỗi mùa thi, và một gia đình luôn lặng lẽ đứng phía sau. Ngày tốt nghiệp là trang cuối của chặng đường ấy, cũng là trang đầu của một chương mới. Hùng rất mong có mọi người ở bên trong khoảnh khắc này, bởi sự hiện diện của mọi người chính là món quà ý nghĩa nhất.",
     thanks: "Trân trọng cảm ơn và hẹn gặp mọi người,",
-    chat: "Hùng gửi mọi người thư mời dự lễ tốt nghiệp. Mọi người mở xem và xác nhận tham dự giúp Hùng nhé:\n{link}",
+    chat: "Hùng gửi mọi người thư mời dự lễ tốt nghiệp. Mọi người mở xem giúp Hùng nhé:\n{link}",
   },
   "gia-dinh": {
     headline: "{Tu} mời {ban} đến dự lễ tốt nghiệp của {tu}.",
     invitation: `${STUDY} {Tu} muốn mời {ban} đến dự Lễ Tốt nghiệp, để {ban} được thấy ngày mà {ban} đã chờ suốt bốn năm qua.`,
     thanks: "{Tu} thương {ban} nhiều,",
-    chat: "{Tu} gửi {ban} thư mời dự lễ tốt nghiệp của {tu} nè. {ban_hoa} mở xem rồi xác nhận giúp {tu} nha:\n{link}",
+    chat: "{Tu} gửi {ban} thư mời dự lễ tốt nghiệp của {tu} nè. {ban_hoa} mở xem nha:\n{link}",
   },
   "ho-hang": {
     headline: "{Tu} kính mời {ban} đến dự lễ tốt nghiệp của {tu}.",
@@ -47,7 +47,7 @@ export const DEFAULT_TEMPLATES: Templates = {
     headline: "Mời {ban} đến chung vui lễ tốt nghiệp của {tu} nha!",
     invitation: `Bốn năm deadline, đồ án và những đêm debug cuối cùng cũng xong rồi. {Tu} muốn mời {ban} đến Lễ Tốt nghiệp, chụp với {tu} vài tấm ảnh để đánh dấu chương mới.`,
     thanks: "Cảm ơn {ban} nhiều,",
-    chat: "Ê {ban}, {tu} tốt nghiệp rồi nè! Đây là thư mời của {tu}, mở xem rồi bấm xác nhận giúp {tu} nha:\n{link}",
+    chat: "Ê {ban}, {tu} tốt nghiệp rồi nè! Đây là thư mời của {tu}, mở xem nha:\n{link}",
   },
 };
 
