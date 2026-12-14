@@ -6,7 +6,7 @@ export const SITE = {
   title: "Chương Mới",
   tagline: "Khép bốn năm, mở một chương.",
   name: "Lê Công Hùng",
-  shortName: "Công Hùng",
+  shortName: "Hùng Lê",
   major: "Công nghệ Thông tin",
   cohort: "K22",
   years: "2022 — 2026",
