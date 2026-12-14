@@ -1,11 +1,16 @@
-import type { EventSettings, GroupKey, Guest, Template, TemplateKey, Templates } from "./types";
+import type { EventSettings, GroupKey, Guest, Rank, Template, TemplateKey, Templates } from "./types";
 
-export const GROUPS: { key: GroupKey; label: string; self: string; recipient: string }[] = [
-  { key: "gia-dinh", label: "Gia đình (bố mẹ, anh chị em)", self: "con", recipient: "Bố Mẹ" },
-  { key: "ho-hang", label: "Họ hàng (ông bà, cô chú)", self: "cháu", recipient: "Ông Bà" },
-  { key: "thay-co", label: "Thầy cô", self: "em", recipient: "Cô" },
-  { key: "ban-be", label: "Bạn bè", self: "mình", recipient: "bạn" },
+export const GROUPS: { key: GroupKey; label: string; self: string; recipient: string; rank: Rank }[] = [
+  { key: "gia-dinh", label: "Bố mẹ, ông bà", self: "con", recipient: "Bố Mẹ", rank: "tren" },
+  { key: "ho-hang", label: "Họ hàng lớn tuổi (cô chú, bác, dì)", self: "cháu", recipient: "Cô Chú", rank: "tren" },
+  { key: "thay-co", label: "Thầy cô", self: "em", recipient: "Cô", rank: "tren" },
+  { key: "anh-chi", label: "Anh chị (họ hàng hoặc bạn lớn tuổi hơn)", self: "em", recipient: "Anh", rank: "tren" },
+  { key: "ban-be", label: "Bạn bè cùng tuổi", self: "mình", recipient: "bạn", rank: "ngang" },
+  { key: "em", label: "Em (họ hàng hoặc bạn nhỏ tuổi hơn)", self: "anh", recipient: "em", rank: "duoi" },
 ];
+
+/** Người lớn hơn: "Kính gửi". Bạn bè và em: "Thân gửi" cho thân thiện. */
+export const SALUTATION: Record<Rank, string> = { tren: "Kính gửi", ngang: "Thân gửi", duoi: "Thân gửi" };
 
 export const TEMPLATE_SECTIONS: { key: TemplateKey; label: string }[] = [
   { key: "chung", label: "Thư mời chung (gửi tất cả mọi người)" },
@@ -13,6 +18,7 @@ export const TEMPLATE_SECTIONS: { key: TemplateKey; label: string }[] = [
 ];
 
 export const groupInfo = (key: GroupKey) => GROUPS.find((g) => g.key === key) ?? GROUPS[2];
+export const rankOf = (key: TemplateKey): Rank => (key === "chung" ? "tren" : groupInfo(key).rank);
 
 const STUDY =
   "Sau bốn năm học tại Khoa Công nghệ Thông tin, Trường Đại học Công nghệ Kỹ thuật TP.HCM, {tu} sắp khép lại chặng đường sinh viên.";
@@ -42,6 +48,19 @@ export const DEFAULT_TEMPLATES: Templates = {
     invitation: `${STUDY} {Tu} trân trọng kính mời {ban} đến dự Lễ Tốt nghiệp của {tu}, để cùng {tu} đánh dấu ngày mở ra một chương mới.`,
     thanks: "{Tu} cảm ơn {ban},",
     chat: "{Tu} chào {ban} ạ. {Tu} gửi {ban} thư mời dự lễ tốt nghiệp của {tu}, mong {ban} sắp xếp đến chung vui cùng {tu} ạ:\n{link}",
+  },
+  "anh-chi": {
+    headline: "{Tu} mời {ban} đến dự lễ tốt nghiệp của {tu} nhé.",
+    invitation: `${STUDY} Ngày tốt nghiệp sẽ trọn vẹn hơn nhiều nếu có {ban} ở đó. {Tu} rất mong {ban} sắp xếp được thời gian ghé chung vui và chụp cùng {tu} vài tấm ảnh kỷ niệm.`,
+    thanks: "{Tu} cảm ơn {ban} nhiều,",
+    chat: "{Tu} chào {ban}! {Tu} tốt nghiệp rồi nè, {tu} gửi {ban} thư mời dự lễ của {tu}, {ban} mở xem nhé:\n{link}",
+  },
+  em: {
+    headline: "Mời {ban} đến chung vui lễ tốt nghiệp của {tu} nha!",
+    invitation:
+      "Sau bốn năm học tại Khoa Công nghệ Thông tin, Trường Đại học Công nghệ Kỹ thuật TP.HCM, cuối cùng {tu} cũng tới ngày ra trường rồi. {Tu} muốn mời {ban} đến dự lễ tốt nghiệp, cùng {tu} chụp vài tấm ảnh thật đẹp để đánh dấu chương mới này nhé.",
+    thanks: "Cảm ơn {ban} nha,",
+    chat: "{ban_hoa} ơi, {tu} tốt nghiệp rồi nè! Đây là thư mời của {tu}, {ban} mở xem nha:\n{link}",
   },
   "ban-be": {
     headline: "Mời {ban} đến chung vui lễ tốt nghiệp của {tu} nha!",
@@ -76,6 +95,7 @@ export function letterFor(guest: Guest | null, templates: Templates) {
   return {
     group,
     voice,
+    salutation: SALUTATION[rankOf(group)],
     headline: fill(t.headline, voice),
     invitation: fill(guest?.invitation?.trim() ? guest.invitation : t.invitation, voice),
     thanks: fill(t.thanks, voice),

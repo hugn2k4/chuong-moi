@@ -1,4 +1,7 @@
-export type GroupKey = "gia-dinh" | "ho-hang" | "thay-co" | "ban-be";
+export type GroupKey = "gia-dinh" | "ho-hang" | "thay-co" | "anh-chi" | "ban-be" | "em";
+
+/** Vai vế so với Hùng: lớn hơn, ngang hàng, nhỏ hơn */
+export type Rank = "tren" | "ngang" | "duoi";
 
 export type Guest = {
   id: string;

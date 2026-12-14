@@ -33,7 +33,7 @@ export default async function GuestInvite({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <Envelope addressee={guest.displayName} greeting={`gửi ${guest.displayName}`} headline={letter.headline} />
+      <Envelope addressee={guest.displayName} greeting={`${letter.salutation.toLowerCase()} ${guest.displayName}`} headline={letter.headline} />
       <InviteView slug={slug} letter={letter} event={event} partySize={guest.partySize} />
     </>
   );

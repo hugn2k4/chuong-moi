@@ -11,6 +11,7 @@ type Props = {
   invitation: string;
   message: string;
   thanks: string;
+  salutation?: string;
   event: EventSettings;
   qr: string;
   link?: string;
@@ -33,7 +34,7 @@ function splitDate(text: string) {
   return i > 0 ? [text.slice(0, i).trim(), text.slice(i + 1).trim()] : [text];
 }
 
-export default function InviteA4({ id, displayName, invitation, message, thanks, event, qr }: Props) {
+export default function InviteA4({ id, displayName, invitation, message, thanks, salutation = "Kính gửi", event, qr }: Props) {
   const body = bodySize(invitation.length + Math.round(message.length * 1.3));
   const dateLines = splitDate(event.dateText);
   return (
@@ -77,7 +78,7 @@ export default function InviteA4({ id, displayName, invitation, message, thanks,
       </div>
 
       <div className="mt-5 shrink-0">
-        <p className="text-xs tracking-[0.24em] text-muc-nhat">KÍNH GỬI</p>
+        <p className="text-xs uppercase tracking-[0.24em] text-muc-nhat">{salutation}</p>
         <p className="font-serif" style={{ fontSize: 34, lineHeight: 1.12 }}>{displayName}</p>
       </div>
       <div className="min-h-0 overflow-hidden">

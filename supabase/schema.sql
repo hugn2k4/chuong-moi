@@ -3,7 +3,7 @@
 create table if not exists guests (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
-  grp text not null check (grp in ('gia-dinh','ho-hang','thay-co','ban-be')),
+  grp text not null check (grp in ('gia-dinh','ho-hang','thay-co','anh-chi','ban-be','em')),
   display_name text not null,
   recipient text not null,
   self text not null,
@@ -44,3 +44,8 @@ grant usage on schema public to service_role;
 grant all on all tables in schema public to service_role;
 grant all on all sequences in schema public to service_role;
 grant execute on function add_view(uuid) to service_role;
+
+-- Nâng cấp (chạy nếu bảng guests đã tạo từ bản cũ): thêm nhóm "anh-chi" và "em".
+alter table guests drop constraint if exists guests_grp_check;
+alter table guests add constraint guests_grp_check
+  check (grp in ('gia-dinh','ho-hang','thay-co','anh-chi','ban-be','em'));

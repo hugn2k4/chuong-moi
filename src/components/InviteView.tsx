@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { brush, torn } from "@/lib/shapes";
 import { CHAPTERS, IMAGES, SITE } from "@/lib/content";
-import { calendarUrl, formatPhone } from "@/lib/personalize";
-import type { EventSettings } from "@/lib/types";
+import { calendarUrl, formatPhone, rankOf } from "@/lib/personalize";
+import type { EventSettings, TemplateKey } from "@/lib/types";
 import { Arrow, Seal, Sparkle } from "./Doodles";
 import RsvpForm from "./RsvpForm";
 
@@ -12,6 +12,7 @@ type Letter = {
   headline: string;
   invitation: string;
   thanks: string;
+  salutation: string;
   message: string;
 };
 
@@ -41,7 +42,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function InviteView({ slug, letter, event, partySize }: Props) {
   const { voice } = letter;
-  const isFriend = letter.group === "ban-be";
+  const isFriend = letter.group === "ban-be" || letter.group === "em";
   const cal = calendarUrl(event);
 
   return (
@@ -87,7 +88,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
 
           <Paper seed={1} className="relative flex flex-col gap-3.5 px-6 pb-7 pt-8">
             <Seal size={44} id="seal-card" className="absolute right-5 top-4" />
-            <p className="pr-12 font-tay text-[19px] text-xanh">gửi {voice.displayName} ✦</p>
+            <p className="pr-12 font-tay text-[19px] text-xanh">{letter.salutation.toLowerCase()} {voice.displayName} ✦</p>
             <h2 className="font-serif text-[28px] leading-snug">{letter.headline}</h2>
             <p className="text-[15px] leading-relaxed text-muc/90">{letter.invitation}</p>
             {letter.message && <p className="bg-xanh-mo/70 px-4 py-3 font-tay text-[19px] leading-snug">{letter.message}</p>}
@@ -181,7 +182,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
         {/* Xác nhận */}
         <section className="pb-12" id="xac-nhan">
           <Paper seed={5} className="flex flex-col gap-4 px-6 py-8">
-            <h2 className="font-serif text-[28px]">{cap(voice.recipient)} sẽ đến chứ{letter.group === "ban-be" ? "?" : " ạ?"}</h2>
+            <h2 className="font-serif text-[28px]">{cap(voice.recipient)} sẽ đến chứ{rankOf(letter.group as TemplateKey) === "tren" ? " ạ?" : "?"}</h2>
             <RsvpForm slug={slug} recipient={voice.recipient} self={voice.self} askName={!slug} defaultPeople={partySize} />
           </Paper>
         </section>

@@ -43,7 +43,7 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
           <p className="self-start text-sm text-muc-nhat">Xem trước tờ A4 (bản tải về có độ nét gấp đôi)</p>
           <div className="w-full max-w-[600px]">
             <ScaleBox width={794} height={1123}>
-              <InviteA4 id="a4" displayName={guest.displayName} invitation={letter.invitation} message={letter.message} thanks={letter.thanks} event={event} qr={qr} link={link} />
+              <InviteA4 id="a4" displayName={guest.displayName} invitation={letter.invitation} salutation={letter.salutation} message={letter.message} thanks={letter.thanks} event={event} qr={qr} link={link} />
             </ScaleBox>
           </div>
         </div>

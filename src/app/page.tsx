@@ -11,7 +11,7 @@ export default async function GeneralInvite() {
   const letter = letterFor(null, templates);
   return (
     <>
-      <Envelope addressee={GENERIC_VOICE.displayName} greeting="gửi mọi người" headline={letter.headline} />
+      <Envelope addressee={GENERIC_VOICE.displayName} greeting="kính gửi mọi người" headline={letter.headline} />
       <InviteView slug={null} letter={letter} event={event} partySize={1} />
     </>
   );

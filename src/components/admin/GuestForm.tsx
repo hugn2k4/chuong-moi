@@ -44,6 +44,7 @@ export default function GuestForm({ guest, compact = false }: { guest?: Guest; c
         <div className="flex flex-col gap-1.5">
           <label htmlFor="recipient" className="text-sm font-medium">Gọi người nhận là</label>
           <input id="recipient" name="recipient" value={recipient} onChange={(e) => setRecipient(e.target.value)} placeholder="Cô" className={input} />
+          <p className="text-xs text-muc-nhat">Ví dụ: Anh, Chị, Bác, Dì, Ông Bà, em, bạn</p>
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="self" className="text-sm font-medium">Hùng xưng là</label>
