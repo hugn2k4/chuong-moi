@@ -26,7 +26,7 @@ export default async function SettingsPage() {
         <h1 className="mb-5 font-serif text-3xl">Thông tin buổi lễ</h1>
         <form action={saveEvent} className="flex flex-col gap-4">
           <div className="grid gap-4 md:grid-cols-2">
-            <Field label="Ngày (hiện trên thư)" name="dateText" value={event.dateText} hint="Ví dụ: Thứ Bảy, ngày 16 tháng 01 năm 2027" />
+            <Field label="Ngày (hiện trên thư)" name="dateText" value={event.dateText} hint="Ví dụ: Thứ Bảy, ngày 16 tháng 01 năm 2027 (dấu phẩy để tách thứ và ngày thành 2 dòng)" />
             <Field label="Giờ" name="timeText" value={event.timeText} />
             <Field label="Bắt đầu (cho nút Thêm vào lịch)" name="calendarStart" value={event.calendarStart} type="datetime-local" />
             <Field label="Kết thúc" name="calendarEnd" value={event.calendarEnd} type="datetime-local" />
@@ -63,7 +63,8 @@ export default async function SettingsPage() {
               <label className="text-sm font-medium" htmlFor={`${g.key}.headline`}>Câu mời chính</label>
               <input id={`${g.key}.headline`} name={`${g.key}.headline`} defaultValue={templates[g.key].headline} className={input} />
               <label className="text-sm font-medium" htmlFor={`${g.key}.invitation`}>Đoạn thư</label>
-              <textarea id={`${g.key}.invitation`} name={`${g.key}.invitation`} rows={3} defaultValue={templates[g.key].invitation} className={area} />
+              <textarea id={`${g.key}.invitation`} name={`${g.key}.invitation`} rows={4} maxLength={850} defaultValue={templates[g.key].invitation} className={area} />
+              <p className="text-xs text-muc-nhat">Nên dưới 600 ký tự để tờ A4 đẹp nhất (tối đa 850, dài hơn 600 chữ sẽ tự nhỏ lại). Hiện tại: {templates[g.key].invitation.length} ký tự.</p>
               <label className="text-sm font-medium" htmlFor={`${g.key}.thanks`}>Lời kết</label>
               <input id={`${g.key}.thanks`} name={`${g.key}.thanks`} defaultValue={templates[g.key].thanks} className={input} />
               <label className="text-sm font-medium" htmlFor={`${g.key}.chat`}>Tin nhắn gửi kèm</label>

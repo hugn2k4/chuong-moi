@@ -12,6 +12,9 @@ export default function GuestForm({ guest, compact = false }: { guest?: Guest; c
   const g = GROUPS.find((x) => x.key === group)!;
   const [recipient, setRecipient] = useState(guest?.recipient ?? g.recipient);
   const [self, setSelf] = useState(guest?.self ?? g.self);
+  const [message, setMessage] = useState(guest?.message ?? "");
+  const [invitation, setInvitation] = useState(guest?.invitation ?? "");
+  const used = invitation.length + Math.round(message.length * 1.3);
 
   function changeGroup(k: GroupKey) {
     setGroup(k);
@@ -54,11 +57,17 @@ export default function GuestForm({ guest, compact = false }: { guest?: Guest; c
         <>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="message" className="text-sm font-medium">Lời nhắn riêng (một câu, hiện chữ viết tay)</label>
-            <input id="message" name="message" defaultValue={guest?.message} maxLength={140} className={input} />
+            <input id="message" name="message" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={140} className={input} />
+            <p className="text-xs text-muc-nhat">{message.length}/140 ký tự</p>
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="invitation" className="text-sm font-medium">Đoạn thư riêng (để trống sẽ dùng mẫu của nhóm)</label>
-            <textarea id="invitation" name="invitation" rows={4} defaultValue={guest?.invitation} className="rounded-xl border border-xanh-nhat bg-white p-3 text-[15px]" />
+            <textarea id="invitation" name="invitation" rows={4} value={invitation} onChange={(e) => setInvitation(e.target.value)} maxLength={850} className="rounded-xl border border-xanh-nhat bg-white p-3 text-[15px]" />
+            {invitation && (
+              <p className={`text-xs ${used > 600 ? "text-sap" : "text-muc-nhat"}`}>
+                {used}/600 ký tự (tính cả lời nhắn){used > 600 && " · dài hơn mức đẹp, chữ trên tờ A4 sẽ tự nhỏ lại"}
+              </p>
+            )}
           </div>
           <div className="flex w-40 flex-col gap-1.5">
             <label htmlFor="partySize" className="text-sm font-medium">Số người dự kiến</label>
