@@ -13,11 +13,11 @@ type Props = {
   thanks: string;
   event: EventSettings;
   qr: string;
-  link: string;
+  link?: string;
 };
 
 // Tờ thư mời khổ A4 (794×1123 px ở 96 dpi). Xuất PNG ×2 để gửi Messenger, hoặc PDF để in.
-export default function InviteA4({ id, displayName, invitation, message, thanks, event, qr, link }: Props) {
+export default function InviteA4({ id, displayName, invitation, message, thanks, event, qr }: Props) {
   return (
     <div
       id={id}
@@ -91,8 +91,7 @@ export default function InviteA4({ id, displayName, invitation, message, thanks,
         </div>
         <div className="flex items-center gap-3.5">
           <div className="flex flex-col items-end gap-1 text-right">
-            <p className="font-tay text-lg leading-tight text-xanh">quét để xem thư mời<br />&amp; xác nhận tham dự</p>
-            <p className="font-mono text-xs">{link.replace(/^https?:\/\//, "")}</p>
+            <p className="font-tay text-xl leading-tight text-xanh">quét mã để xem thư mời<br />&amp; hướng dẫn đường đến</p>
           </div>
           <img src={qr} alt="Mã QR tới thư mời riêng" width={104} height={104} className="border-[1.5px] border-xanh bg-white p-1.5" />
         </div>
