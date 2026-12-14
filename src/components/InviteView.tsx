@@ -87,7 +87,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
 
           <Paper seed={1} className="relative flex flex-col gap-3.5 px-6 pb-7 pt-8">
             <Seal size={44} id="seal-card" className="absolute right-5 top-4" />
-            <p className="pr-12 font-tay text-[19px] text-xanh">{slug ? `gửi riêng ${voice.displayName}` : `gửi ${voice.displayName}`} ✦</p>
+            <p className="pr-12 font-tay text-[19px] text-xanh">gửi {voice.displayName} ✦</p>
             <h2 className="font-serif text-[28px] leading-snug">{letter.headline}</h2>
             <p className="text-[15px] leading-relaxed text-muc/90">{letter.invitation}</p>
             {letter.message && <p className="bg-xanh-mo/70 px-4 py-3 font-tay text-[19px] leading-snug">{letter.message}</p>}
