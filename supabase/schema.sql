@@ -37,3 +37,10 @@ language sql as $$ update guests set views = views + 1 where id = guest_id $$;
 alter table guests enable row level security;
 alter table rsvps enable row level security;
 alter table settings enable row level security;
+
+-- Cấp quyền cho khoá máy chủ (secret / service_role).
+-- Dự án Supabase mới không tự cấp quyền trên bảng cho các vai trò API.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on function add_view(uuid) to service_role;
