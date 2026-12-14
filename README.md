@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chương Mới · Thiệp mời tốt nghiệp của Lê Công Hùng
 
-## Getting Started
+Website thiệp mời (Next.js) gồm:
 
-First, run the development server:
+- **Thư mời riêng cho từng khách** tại `/m/<mã>`: màn mở phong thư, lời mời đúng xưng hô, thông tin buổi lễ, đường vào, xác nhận tham dự. Có ảnh xem trước mang tên người nhận khi dán link vào Messenger/Zalo.
+- **Thư mời chung** tại `/`.
+- **Trang quản lý** tại `/admin`: thêm khách, sửa lời nhắn, xem trước và **tải tờ thư mời A4** (PNG để gửi Messenger, PDF để in), sao chép tin nhắn kèm link, xem danh sách xác nhận và tải file Excel.
+
+## Chạy trên máy
 
 ```bash
+npm install
+cp .env.example .env.local   # sửa ADMIN_PASSWORD
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở http://localhost:3000/admin, đăng nhập rồi thêm khách. Khi chưa cấu hình Supabase, dữ liệu lưu ở `.data/db.json`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Sửa nội dung
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Muốn sửa | Ở đâu |
+|---|---|
+| Ngày, giờ, địa điểm, số điện thoại, các bước đường vào | `/admin/cai-dat` |
+| Mẫu lời mời và tin nhắn cho từng nhóm (gia đình, họ hàng, thầy cô, bạn bè) | `/admin/cai-dat` |
+| Tên, ngành, bốn chương, bảng điểm biết ơn, lời cảm ơn | `src/lib/content.ts` |
+| Ảnh xoá phông của Hùng | Chép vào `public/images/hung.png`, rồi đổi `cutout: null` thành `cutout: "/images/hung.png"` trong `src/lib/content.ts` |
+| Ảnh đường vào | Chép vào `public/images/`, điền đường dẫn trong `/admin/cai-dat` |
 
-## Learn More
+Ảnh trường trong `public/images` đã được chuyển sang tông cyanotype. Ảnh mới sẽ tự đổi tông khi hiển thị.
 
-To learn more about Next.js, take a look at the following resources:
+## Đưa lên internet (grad.hungle.me)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **GitHub:** tạo repo riêng tư và đẩy mã nguồn lên.
+2. **Supabase** (miễn phí, https://supabase.com): tạo dự án, mở *SQL Editor*, chạy toàn bộ file `supabase/schema.sql`. Vào *Project Settings › API* lấy `Project URL` và khoá `service_role`.
+3. **Vercel** (https://vercel.com): *Add New › Project* → chọn repo → thêm biến môi trường:
+   - `NEXT_PUBLIC_SITE_URL` = `https://grad.hungle.me`
+   - `ADMIN_PASSWORD` = mật khẩu của bạn
+   - `ADMIN_SECRET` = một chuỗi ngẫu nhiên dài
+   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` = lấy ở bước 2
+   
+   Sau đó bấm *Deploy*.
+4. **Tên miền:** trong Vercel › *Settings › Domains* thêm `grad.hungle.me`. Vercel sẽ hiện một bản ghi CNAME. Vào Namecheap › *Domain List › hungle.me › Advanced DNS* → *Add New Record*: loại **CNAME**, Host **grad**, Value **giá trị Vercel đưa**. Đợi vài phút đến vài giờ để tên miền hoạt động.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> Khoá `service_role` chỉ đặt trong biến môi trường của Vercel, không đưa vào mã nguồn.
 
-## Deploy on Vercel
+## Gửi thư mời
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Vào `/admin` → chọn khách → **Tải PNG** (ảnh A4 1588×2246, gửi vào Messenger hiện ngay trong khung chat) → **Sao chép tin nhắn** (đã có link riêng) → dán vào Messenger → **Đánh dấu đã gửi**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Trang đã chặn công cụ tìm kiếm (`noindex`). Ảnh khuôn viên lấy từ trang của HCMUTE và có ghi nguồn ở cuối trang.

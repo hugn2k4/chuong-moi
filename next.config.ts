@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Thiệp được cá nhân hoá theo từng khách nên dùng render động thông thường.
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {
