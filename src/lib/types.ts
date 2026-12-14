@@ -43,6 +43,8 @@ export type EventSettings = {
   school: string;
   address: string;
   mapsUrl: string;
+  /** Ảnh sơ đồ trường (hiện riêng, trước các bước đường vào) */
+  mapImage: string;
   phone: string;
   directions: { title: string; image?: string }[];
 };

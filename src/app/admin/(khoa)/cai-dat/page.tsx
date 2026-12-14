@@ -1,6 +1,8 @@
 import { getStore } from "@/lib/store";
 import { TEMPLATE_SECTIONS } from "@/lib/personalize";
 import { saveEvent, saveTemplates } from "../../actions";
+import ImageField from "@/components/admin/ImageField";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 const input = "h-11 rounded-xl border border-xanh-nhat bg-white px-3 text-[15px]";
 const area = "rounded-xl border border-xanh-nhat bg-white p-3 text-[15px]";
@@ -36,17 +38,21 @@ export default async function SettingsPage() {
             <Field label="Số điện thoại" name="phone" value={event.phone} />
           </div>
           <Field label="Link Google Maps" name="mapsUrl" value={event.mapsUrl} />
-          <fieldset className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1.5">
+            <p className="text-sm font-medium">Sơ đồ trường (hiện riêng, trước các bước đường vào)</p>
+            <ImageField name="mapImage" label="Ảnh sơ đồ trường" defaultValue={event.mapImage} />
+          </div>
+          <fieldset className="flex flex-col gap-4">
             <legend className="mb-1 text-sm font-medium">Hướng dẫn đường vào (tối đa 6 bước)</legend>
             {dirs.map((d, i) => (
-              <div key={i} className="grid gap-2 md:grid-cols-[2fr_1fr]">
+              <div key={i} className="grid items-center gap-2 border-t border-dashed border-xanh-nhat pt-3 md:grid-cols-[1.3fr_1fr]">
                 <input aria-label={`Bước ${i + 1}`} name={`dir${i}.title`} defaultValue={d.title} placeholder={`Bước ${i + 1}`} className={input} />
-                <input aria-label={`Ảnh bước ${i + 1}`} name={`dir${i}.image`} defaultValue={d.image ?? ""} placeholder="/images/cong-truong.jpg" className={input} />
+                <ImageField name={`dir${i}.image`} label={`Ảnh bước ${i + 1}`} defaultValue={d.image ?? ""} />
               </div>
             ))}
-            <p className="text-xs text-muc-nhat">Ảnh: chép file vào thư mục public/images của dự án rồi điền đường dẫn, ví dụ /images/nha-xe.jpg.</p>
+            <p className="text-xs text-muc-nhat">Ảnh được tự thu nhỏ trước khi tải lên. Ảnh hiện đầy đủ, không bị cắt.</p>
           </fieldset>
-          <button className="h-11 self-start rounded-full bg-xanh px-6 text-sm font-medium text-giay">Lưu thông tin buổi lễ</button>
+          <SubmitButton>Lưu thông tin buổi lễ</SubmitButton>
         </form>
       </section>
 
@@ -71,7 +77,7 @@ export default async function SettingsPage() {
               <textarea id={`${g.key}.chat`} name={`${g.key}.chat`} rows={3} defaultValue={templates[g.key].chat} className={area} />
             </fieldset>
           ))}
-          <button className="h-11 self-start rounded-full bg-xanh px-6 text-sm font-medium text-giay">Lưu mẫu lời mời</button>
+          <SubmitButton>Lưu mẫu lời mời</SubmitButton>
         </form>
       </section>
     </div>

@@ -19,9 +19,13 @@ export interface Store {
   saveEvent(e: EventSettings): Promise<void>;
   addRsvp(r: Omit<Rsvp, "id" | "createdAt">): Promise<void>;
   listRsvps(): Promise<Rsvp[]>;
+  /** Lưu ảnh và trả về đường dẫn công khai */
+  uploadImage(file: File): Promise<string>;
 }
 
 export const newId = () => randomUUID();
+
+const extOf = (f: File) => (f.type.split("/")[1] || "jpg").replace("jpeg", "jpg").replace("svg+xml", "svg");
 
 /* ---------- File JSON (dùng khi phát triển trên máy) ---------- */
 type Db = { guests: Guest[]; rsvps: Rsvp[]; templates?: Templates; event?: EventSettings };
@@ -98,6 +102,13 @@ class FileStore implements Store {
   async listRsvps() {
     return (await this.read()).rsvps.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
+  async uploadImage(file: File) {
+    const dir = path.join(process.cwd(), "public", "uploads");
+    await fs.mkdir(dir, { recursive: true });
+    const name = `${Date.now()}-${newId().slice(0, 8)}.${extOf(file)}`;
+    await fs.writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
+    return `/uploads/${name}`;
+  }
 }
 
 /* ---------- Supabase (dùng khi deploy) ---------- */
@@ -165,6 +176,20 @@ class SupabaseStore implements Store {
     const rows = await this.must(this.db.from("rsvps").select("*").order("created_at", { ascending: false }));
     return (rows as { id: string; guest_id: string | null; guest_name: string; attending: boolean; people: number; note: string; created_at: string }[])
       .map((r) => ({ id: r.id, guestId: r.guest_id, guestName: r.guest_name, attending: r.attending, people: r.people, note: r.note ?? "", createdAt: r.created_at }));
+  }
+  private bucketReady = false;
+  async uploadImage(file: File) {
+    const bucket = "anh";
+    if (!this.bucketReady) {
+      // Tạo kho ảnh công khai ở lần tải đầu tiên; nếu đã có thì bỏ qua.
+      const { error } = await this.db.storage.createBucket(bucket, { public: true });
+      if (error && !/exist/i.test(error.message)) throw new Error(error.message);
+      this.bucketReady = true;
+    }
+    const name = `${Date.now()}-${newId().slice(0, 8)}.${extOf(file)}`;
+    const { error } = await this.db.storage.from(bucket).upload(name, await file.arrayBuffer(), { contentType: file.type, upsert: false });
+    if (error) throw new Error(error.message);
+    return this.db.storage.from(bucket).getPublicUrl(name).data.publicUrl;
   }
 }
 

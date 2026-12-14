@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { setSent } from "@/app/admin/actions";
 
 type Props = { nodeId: string; fileName: string; link: string; chat: string; guestId: string; sent: boolean };
@@ -25,6 +25,7 @@ function download(href: string, name: string) {
 export default function Exporter({ nodeId, fileName, link, chat, guestId, sent }: Props) {
   const [busy, setBusy] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [marking, startMarking] = useTransition();
 
   async function run(kind: "png" | "pdf") {
     setBusy(kind);
@@ -66,8 +67,18 @@ export default function Exporter({ nodeId, fileName, link, chat, guestId, sent }
         <button type="button" onClick={() => copy(chat, "tin nhắn")} className={`${btn} border border-xanh-nhat`}>Sao chép tin nhắn</button>
         <button type="button" onClick={() => copy(link, "link")} className={`${btn} border border-xanh-nhat`}>Sao chép link</button>
         <a href={link} target="_blank" rel="noreferrer" className={`${btn} flex items-center border border-xanh-nhat`}>Mở thư ↗</a>
-        <button type="button" onClick={() => setSent(guestId, !sent)} className={`${btn} ${sent ? "bg-xanh-mo" : "border border-dashed border-xanh"}`}>
-          {sent ? "✓ Đã gửi" : "Đánh dấu đã gửi"}
+        <button
+          type="button"
+          disabled={marking}
+          onClick={() =>
+            startMarking(async () => {
+              await setSent(guestId, !sent);
+              setNote(sent ? "Đã bỏ đánh dấu đã gửi." : "Đã đánh dấu là đã gửi.");
+            })
+          }
+          className={`${btn} ${sent ? "bg-xanh-mo" : "border border-dashed border-xanh"}`}
+        >
+          {marking ? "Đang lưu…" : sent ? "✓ Đã gửi" : "Đánh dấu đã gửi"}
         </button>
       </div>
       <pre className="whitespace-pre-wrap rounded-2xl bg-giay p-3 font-sans text-sm text-muc-nhat">{chat}</pre>

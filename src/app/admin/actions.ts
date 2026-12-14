@@ -97,6 +97,7 @@ export async function saveEvent(form: FormData) {
     school: str(form, "school"),
     address: str(form, "address"),
     mapsUrl: str(form, "mapsUrl"),
+    mapImage: str(form, "mapImage"),
     phone: str(form, "phone"),
     directions,
   };

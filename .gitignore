@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .data/
+
+# Ảnh tải lên khi chạy trên máy
+/public/uploads/

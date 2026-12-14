@@ -8,7 +8,7 @@ import GuestForm from "@/components/admin/GuestForm";
 import Exporter from "@/components/admin/Exporter";
 import InviteA4 from "@/components/InviteA4";
 import ScaleBox from "@/components/admin/ScaleBox";
-import { deleteGuest } from "../../../actions";
+import DeleteGuest from "@/components/admin/DeleteGuest";
 
 export default async function GuestPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -34,10 +34,7 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
             <h2 className="mb-3 font-serif text-xl">Gửi thư mời</h2>
             <Exporter nodeId="a4" fileName={fileName} link={link} chat={letter.chat(link)} guestId={guest.id} sent={guest.status === "da-gui"} />
           </section>
-          <form action={deleteGuest}>
-            <input type="hidden" name="id" value={guest.id} />
-            <button className="text-sm text-sap hover:underline">Xoá khách này</button>
-          </form>
+          <DeleteGuest id={guest.id} name={guest.displayName} />
         </div>
         <div className="flex flex-col items-center gap-2">
           <p className="self-start text-sm text-muc-nhat">Xem trước tờ A4 (bản tải về có độ nét gấp đôi)</p>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { GROUPS } from "@/lib/personalize";
 import type { Guest, GroupKey } from "@/lib/types";
 import { saveGuest } from "@/app/admin/actions";
+import SubmitButton from "./SubmitButton";
 
 const input = "h-11 rounded-xl border border-xanh-nhat bg-white px-3 text-[15px]";
 
@@ -76,7 +77,9 @@ export default function GuestForm({ guest, compact = false }: { guest?: Guest; c
           </div>
         </>
       )}
-      <button className="h-11 self-start rounded-full bg-xanh px-6 text-sm font-medium text-giay">{guest ? "Lưu thay đổi" : "Thêm khách"}</button>
+      <div>
+        <SubmitButton pendingText={guest ? "Đang lưu…" : "Đang thêm…"} doneText={guest ? "✓ Đã lưu" : "✓ Đã thêm"}>{guest ? "Lưu thay đổi" : "Thêm khách"}</SubmitButton>
+      </div>
     </form>
   );
 }

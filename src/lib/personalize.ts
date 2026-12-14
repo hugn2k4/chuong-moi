@@ -114,6 +114,7 @@ export const DEFAULT_EVENT: EventSettings = {
   address: "1 Võ Văn Ngân, Phường Thủ Đức, TP.HCM",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+K%E1%BB%B9+thu%E1%BA%ADt+TP.HCM+1+V%C3%B5+V%C4%83n+Ng%C3%A2n",
   phone: "0945396133",
+  mapImage: "",
   directions: [
     { title: "Vào cổng [cổng nào — cập nhật trong admin]" },
     { title: "Gửi xe tại [nhà xe — cập nhật trong admin]" },

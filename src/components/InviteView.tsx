@@ -162,13 +162,25 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
         {/* Đường vào */}
         <section className="pb-12">
           <h2 className="font-serif text-3xl">Đường vào</h2>
-          <ol className="mt-4 flex flex-col gap-5">
+          {event.mapImage && (
+            <figure className="mt-4 flex flex-col gap-2">
+              <a href={event.mapImage} target="_blank" rel="noreferrer" className="bong-giay block" aria-label="Mở sơ đồ trường cỡ lớn">
+                <div className="bg-trang p-2.5" style={{ clipPath: torn(61) }}>
+                  <img src={event.mapImage} alt="Sơ đồ trường" className="block h-auto w-full" />
+                </div>
+              </a>
+              <figcaption className="text-center font-tay text-lg text-xanh">sơ đồ trường · chạm để xem lớn</figcaption>
+            </figure>
+          )}
+          <ol className="mt-6 flex flex-col gap-6">
             {event.directions.map((d, i) => (
               <li key={i} className="flex flex-col gap-2">
                 {d.image && (
-                  <div className="relative">
-                    <Print seed={41 + i} src={d.image} alt={d.title} className="aspect-video" pad={10} />
-                  </div>
+                  <a href={d.image} target="_blank" rel="noreferrer" className="bong-giay block" aria-label={`Xem ảnh lớn: ${d.title}`}>
+                    <div className="bg-xanh" style={{ clipPath: brush(41 + i), padding: 10 }}>
+                      <img src={d.image} alt={d.title} className="block h-auto w-full" />
+                    </div>
+                  </a>
                 )}
                 <div className="flex items-baseline gap-3 text-[15px]">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-xanh font-tay text-lg text-xanh">{i + 1}</span>
