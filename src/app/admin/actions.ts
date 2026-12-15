@@ -86,7 +86,8 @@ export async function saveEvent(form: FormData) {
   for (let i = 0; i < 6; i++) {
     const title = str(form, `dir${i}.title`);
     const image = str(form, `dir${i}.image`);
-    if (title) directions.push(image ? { title, image } : { title });
+    const photo = str(form, `dir${i}.photo`);
+    if (title) directions.push({ title, ...(image ? { image } : {}), ...(photo ? { photo } : {}) });
   }
   const e: EventSettings = {
     dateText: str(form, "dateText"),

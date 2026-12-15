@@ -46,7 +46,8 @@ export type EventSettings = {
   /** Ảnh sơ đồ trường (hiện riêng, trước các bước đường vào) */
   mapImage: string;
   phone: string;
-  directions: { title: string; image?: string }[];
+  /** Mỗi bước: chữ, ảnh sơ đồ (image) và ảnh thực tế (photo) */
+  directions: { title: string; image?: string; photo?: string }[];
 };
 
 export type Rsvp = {

@@ -173,21 +173,34 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
             </figure>
           )}
           <ol className="mt-6 flex flex-col gap-6">
-            {event.directions.map((d, i) => (
-              <li key={i} className="flex flex-col gap-2">
-                {d.image && (
-                  <a href={d.image} target="_blank" rel="noreferrer" className="bong-giay block" aria-label={`Xem ảnh lớn: ${d.title}`}>
-                    <div className="bg-xanh" style={{ clipPath: brush(41 + i), padding: 10 }}>
-                      <img src={d.image} alt={d.title} className="block h-auto w-full" />
+            {event.directions.map((d, i) => {
+              const pics = [
+                d.image && { src: d.image, label: "sơ đồ" },
+                d.photo && { src: d.photo, label: "thực tế" },
+              ].filter(Boolean) as { src: string; label: string }[];
+              return (
+                <li key={i} className="flex flex-col gap-3">
+                  <div className="flex items-baseline gap-3 text-[15px]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-xanh font-tay text-lg text-xanh">{i + 1}</span>
+                    {d.title}
+                  </div>
+                  {pics.length > 0 && (
+                    <div className={`grid gap-4 ${pics.length === 2 ? "sm:grid-cols-2" : ""}`}>
+                      {pics.map((p, j) => (
+                        <figure key={p.src} className="flex flex-col gap-1.5">
+                          <a href={p.src} target="_blank" rel="noreferrer" className="bong-giay block" aria-label={`Xem ảnh ${p.label} lớn: ${d.title}`}>
+                            <div className={p.label === "sơ đồ" ? "bg-trang p-2" : "bg-xanh"} style={{ clipPath: p.label === "sơ đồ" ? torn(71 + i * 2 + j) : brush(41 + i * 2 + j), padding: p.label === "sơ đồ" ? 8 : 10 }}>
+                              <img src={p.src} alt={`${d.title} (${p.label})`} className="block h-auto w-full" />
+                            </div>
+                          </a>
+                          {pics.length === 2 && <figcaption className="text-center font-tay text-base text-xanh">{p.label}</figcaption>}
+                        </figure>
+                      ))}
                     </div>
-                  </a>
-                )}
-                <div className="flex items-baseline gap-3 text-[15px]">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-xanh font-tay text-lg text-xanh">{i + 1}</span>
-                  {d.title}
-                </div>
-              </li>
-            ))}
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </section>
 

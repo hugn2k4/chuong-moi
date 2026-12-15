@@ -45,12 +45,21 @@ export default async function SettingsPage() {
           <fieldset className="flex flex-col gap-4">
             <legend className="mb-1 text-sm font-medium">Hướng dẫn đường vào (tối đa 6 bước)</legend>
             {dirs.map((d, i) => (
-              <div key={i} className="grid items-center gap-2 border-t border-dashed border-xanh-nhat pt-3 md:grid-cols-[1.3fr_1fr]">
+              <div key={i} className="flex flex-col gap-3 border-t border-dashed border-xanh-nhat pt-3">
                 <input aria-label={`Bước ${i + 1}`} name={`dir${i}.title`} defaultValue={d.title} placeholder={`Bước ${i + 1}`} className={input} />
-                <ImageField name={`dir${i}.image`} label={`Ảnh bước ${i + 1}`} defaultValue={d.image ?? ""} />
+                <div className="grid gap-3 md:grid-cols-2">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-xs text-muc-nhat">Ảnh sơ đồ</span>
+                    <ImageField name={`dir${i}.image`} label={`Ảnh sơ đồ bước ${i + 1}`} defaultValue={d.image ?? ""} />
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-xs text-muc-nhat">Ảnh thực tế</span>
+                    <ImageField name={`dir${i}.photo`} label={`Ảnh thực tế bước ${i + 1}`} defaultValue={d.photo ?? ""} />
+                  </div>
+                </div>
               </div>
             ))}
-            <p className="text-xs text-muc-nhat">Ảnh được tự thu nhỏ trước khi tải lên. Ảnh hiện đầy đủ, không bị cắt.</p>
+            <p className="text-xs text-muc-nhat">Mỗi bước có thể có ảnh sơ đồ và ảnh thực tế (hoặc chỉ một trong hai). Ảnh được tự thu nhỏ trước khi tải lên và hiện đầy đủ, không bị cắt.</p>
           </fieldset>
           <SubmitButton>Lưu thông tin buổi lễ</SubmitButton>
         </form>
