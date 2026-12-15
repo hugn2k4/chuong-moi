@@ -46,8 +46,19 @@ export type EventSettings = {
   /** Ảnh sơ đồ trường (hiện riêng, trước các bước đường vào) */
   mapImage: string;
   phone: string;
+  /** Nhạc nền (mp3), phát khi khách mở thư. Trống = không có nhạc */
+  music?: string;
   /** Mỗi bước: chữ, ảnh sơ đồ (image) và ảnh thực tế (photo) */
   directions: { title: string; image?: string; photo?: string }[];
+};
+
+export type Wish = {
+  id: string;
+  guestId: string | null;
+  name: string;
+  message: string;
+  hidden: boolean;
+  createdAt: string;
 };
 
 export type Rsvp = {

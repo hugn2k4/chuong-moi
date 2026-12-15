@@ -3,7 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { EventSettings, Guest, Rsvp, Templates } from "./types";
+import type { EventSettings, Guest, Rsvp, Templates, Wish } from "./types";
 import { DEFAULT_EVENT, DEFAULT_TEMPLATES } from "./personalize";
 
 export interface Store {
@@ -19,16 +19,22 @@ export interface Store {
   saveEvent(e: EventSettings): Promise<void>;
   addRsvp(r: Omit<Rsvp, "id" | "createdAt">): Promise<void>;
   listRsvps(): Promise<Rsvp[]>;
+  addWish(w: Omit<Wish, "id" | "createdAt" | "hidden">): Promise<void>;
+  /** all = true: gồm cả lời chúc đã ẩn (cho admin) */
+  listWishes(all?: boolean): Promise<Wish[]>;
+  setWishHidden(id: string, hidden: boolean): Promise<void>;
+  deleteWish(id: string): Promise<void>;
   /** Lưu ảnh và trả về đường dẫn công khai */
   uploadImage(file: File): Promise<string>;
 }
 
 export const newId = () => randomUUID();
 
-const extOf = (f: File) => (f.type.split("/")[1] || "jpg").replace("jpeg", "jpg").replace("svg+xml", "svg");
+const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/svg+xml": "svg", "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/ogg": "ogg" };
+const extOf = (f: File) => EXT[f.type] ?? (f.type.split("/")[1] || "jpg");
 
 /* ---------- File JSON (dùng khi phát triển trên máy) ---------- */
-type Db = { guests: Guest[]; rsvps: Rsvp[]; templates?: Templates; event?: EventSettings };
+type Db = { guests: Guest[]; rsvps: Rsvp[]; wishes?: Wish[]; templates?: Templates; event?: EventSettings };
 
 class FileStore implements Store {
   private file = process.env.DATA_FILE ?? path.join(process.cwd(), ".data", "db.json");
@@ -101,6 +107,25 @@ class FileStore implements Store {
   }
   async listRsvps() {
     return (await this.read()).rsvps.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+  async addWish(w: Omit<Wish, "id" | "createdAt" | "hidden">) {
+    await this.write((db) => {
+      (db.wishes ??= []).push({ ...w, id: newId(), hidden: false, createdAt: new Date().toISOString() });
+    });
+  }
+  async listWishes(all = false) {
+    return ((await this.read()).wishes ?? []).filter((w) => all || !w.hidden).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+  async setWishHidden(id: string, hidden: boolean) {
+    await this.write((db) => {
+      const w = db.wishes?.find((x) => x.id === id);
+      if (w) w.hidden = hidden;
+    });
+  }
+  async deleteWish(id: string) {
+    await this.write((db) => {
+      db.wishes = (db.wishes ?? []).filter((x) => x.id !== id);
+    });
   }
   async uploadImage(file: File) {
     const dir = path.join(path.dirname(this.file), "uploads");
@@ -176,6 +201,27 @@ class SupabaseStore implements Store {
     const rows = await this.must(this.db.from("rsvps").select("*").order("created_at", { ascending: false }));
     return (rows as { id: string; guest_id: string | null; guest_name: string; attending: boolean; people: number; note: string; created_at: string }[])
       .map((r) => ({ id: r.id, guestId: r.guest_id, guestName: r.guest_name, attending: r.attending, people: r.people, note: r.note ?? "", createdAt: r.created_at }));
+  }
+  async addWish(w: Omit<Wish, "id" | "createdAt" | "hidden">) {
+    await this.must(this.db.from("wishes").insert({ guest_id: w.guestId, name: w.name, message: w.message }));
+  }
+  async listWishes(all = false) {
+    let q = this.db.from("wishes").select("*").order("created_at", { ascending: false }).limit(300);
+    if (!all) q = q.eq("hidden", false);
+    const { data, error } = await q;
+    if (error) {
+      // Bảng chưa tạo (chưa chạy SQL nâng cấp): trang vẫn chạy, chỉ chưa có lưu bút.
+      console.error("wishes:", error.message);
+      return [];
+    }
+    return (data as { id: string; guest_id: string | null; name: string; message: string; hidden: boolean; created_at: string }[])
+      .map((r) => ({ id: r.id, guestId: r.guest_id, name: r.name, message: r.message, hidden: r.hidden, createdAt: r.created_at }));
+  }
+  async setWishHidden(id: string, hidden: boolean) {
+    await this.must(this.db.from("wishes").update({ hidden }).eq("id", id));
+  }
+  async deleteWish(id: string) {
+    await this.must(this.db.from("wishes").delete().eq("id", id));
   }
   private bucketReady = false;
   async uploadImage(file: File) {

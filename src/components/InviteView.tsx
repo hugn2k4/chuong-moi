@@ -7,8 +7,11 @@ import type { EventSettings, TemplateKey } from "@/lib/types";
 import { Arrow, Seal, Sparkle } from "./Doodles";
 import RsvpForm from "./RsvpForm";
 import Reveal from "./Reveal";
-import Countdown from "./Countdown";
+import Countdown, { CountdownClock } from "./Countdown";
+import CalendarButton from "./CalendarButton";
 import QuickBar from "./QuickBar";
+import MusicToggle from "./MusicToggle";
+import Guestbook, { type PublicWish } from "./Guestbook";
 
 type Letter = {
   group: string;
@@ -20,7 +23,7 @@ type Letter = {
   message: string;
 };
 
-type Props = { slug: string | null; letter: Letter; event: EventSettings; partySize: number };
+type Props = { slug: string | null; letter: Letter; event: EventSettings; partySize: number; wishes: PublicWish[]; guestName?: string };
 
 function Print({ seed, src, alt, className = "", pos = "50% 50%", pad = 14, sizes = "(min-width: 1024px) 460px, 92vw", eager = false }: { seed: number; src: string; alt: string; className?: string; pos?: string; pad?: number; sizes?: string; eager?: boolean }) {
   return (
@@ -46,7 +49,7 @@ function Paper({ seed, children, className = "" }: { seed: number; children: Rea
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export default function InviteView({ slug, letter, event, partySize }: Props) {
+export default function InviteView({ slug, letter, event, partySize, wishes, guestName = "" }: Props) {
   const { voice } = letter;
   const isFriend = letter.group === "ban-be" || letter.group === "em";
   const cal = calendarUrl(event);
@@ -59,7 +62,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
         <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(247,244,236,.45) 0%, rgba(247,244,236,.7) 55%, #F7F4EC 100%)" }} />
       </div>
 
-      <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <header className={`mx-auto flex h-16 max-w-6xl items-center justify-between px-5 ${event.music ? "pr-16 lg:pr-20" : ""}`}>
         <span className="font-serif text-[26px] italic">{SITE.title}</span>
         <a href="#buoi-le" className="flex h-10 items-center rounded-full bg-xanh px-4 text-[13px] font-medium text-giay">
           Buổi lễ
@@ -132,6 +135,14 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
       </div>
 
       {/* Buổi lễ */}
+      {event.calendarStart && (
+        <section className="mx-auto max-w-[680px] px-5 pb-12">
+          <Reveal>
+            <CountdownClock start={event.calendarStart} end={event.calendarEnd} />
+          </Reveal>
+        </section>
+      )}
+
       <section id="buoi-le" className="mx-auto max-w-[680px] scroll-mt-4 px-4 pb-12">
         <Reveal>
         <div className="bong-giay">
@@ -155,9 +166,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
                 Chỉ đường
               </a>
               {cal ? (
-                <a href={cal} target="_blank" rel="noreferrer" className="flex h-12 items-center justify-center rounded-full border border-giay text-sm font-medium">
-                  Thêm vào lịch
-                </a>
+                <CalendarButton google={cal} className="flex h-12 items-center justify-center rounded-full border border-giay text-sm font-medium" />
               ) : (
                 <span className="flex h-12 items-center justify-center rounded-full border border-giay/40 text-sm text-giay/60">Lịch: sắp có</span>
               )}
@@ -228,6 +237,18 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
         </section>
         </Reveal>
 
+        {/* Lưu bút */}
+        <Reveal>
+        <section className="scroll-mt-6 pb-12" id="luu-but">
+          <div className="mb-5 flex flex-col gap-1">
+            <p className="font-tay text-xl text-xanh">lưu bút</p>
+            <h2 className="font-serif text-[30px] leading-tight">Để lại đôi dòng cho {voice.self}</h2>
+            <p className="text-sm text-muc-nhat">Không đến được cũng không sao, một lời chúc là đủ vui rồi.</p>
+          </div>
+          <Guestbook slug={slug} initial={wishes} defaultName={guestName} />
+        </section>
+        </Reveal>
+
         {/* Kết thư */}
         <section className="flex flex-col items-center gap-2 pb-12 text-center">
           <Sparkle fill="#B9C9E2" size={26} />
@@ -243,6 +264,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
         </section>
       </div>
 
+      {event.music && <MusicToggle src={event.music} />}
       <QuickBar mapsUrl={event.mapsUrl} />
       <footer className="pb-24 text-center font-mono text-[10px] text-muc-nhat lg:pb-8">
         grad.hungle.me · {SITE.photoCredit}

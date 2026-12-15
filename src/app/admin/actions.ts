@@ -100,8 +100,21 @@ export async function saveEvent(form: FormData) {
     mapsUrl: str(form, "mapsUrl"),
     mapImage: str(form, "mapImage"),
     phone: str(form, "phone"),
+    music: str(form, "music"),
     directions,
   };
   await getStore().saveEvent(e);
   revalidatePath("/admin/cai-dat");
+}
+
+export async function toggleWish(form: FormData) {
+  await requireAdmin();
+  await getStore().setWishHidden(String(form.get("id")), form.get("hidden") === "1");
+  revalidatePath("/admin/luu-but");
+}
+
+export async function removeWish(form: FormData) {
+  await requireAdmin();
+  await getStore().deleteWish(String(form.get("id")));
+  revalidatePath("/admin/luu-but");
 }

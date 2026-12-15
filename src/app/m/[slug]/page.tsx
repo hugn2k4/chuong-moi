@@ -34,7 +34,7 @@ export default async function GuestInvite({ params }: { params: Promise<{ slug: 
   return (
     <>
       <Envelope storageKey={slug} addressee={guest.displayName} greeting={`${letter.salutation.toLowerCase()} ${guest.displayName}`} headline={letter.headline} />
-      <InviteView slug={slug} letter={letter} event={event} partySize={guest.partySize} />
+      <InviteView slug={slug} letter={letter} event={event} partySize={guest.partySize} wishes={(await store.listWishes()).map((w) => ({ id: w.id, name: w.name, message: w.message, createdAt: w.createdAt }))} guestName={guest.displayName} />
     </>
   );
 }

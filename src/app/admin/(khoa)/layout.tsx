@@ -13,6 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin" className="mr-2 font-serif text-xl italic">Chương Mới</Link>
           <Link href="/admin" className="hover:text-xanh">Khách mời</Link>
           <Link href="/admin/xac-nhan" className="hover:text-xanh">Xác nhận tham dự</Link>
+          <Link href="/admin/luu-but" className="hover:text-xanh">Lưu bút</Link>
           <Link href="/admin/cai-dat" className="hover:text-xanh">Buổi lễ &amp; mẫu lời mời</Link>
           <a href="/" target="_blank" className="hover:text-xanh">Xem thiệp chung ↗</a>
           <form action={logout} className="ml-auto">

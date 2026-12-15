@@ -1,6 +1,7 @@
 import { getStore } from "@/lib/store";
 import { TEMPLATE_SECTIONS } from "@/lib/personalize";
 import { saveEvent, saveTemplates } from "../../actions";
+import MusicField from "@/components/admin/MusicField";
 import ImageField from "@/components/admin/ImageField";
 import SubmitButton from "@/components/admin/SubmitButton";
 
@@ -41,6 +42,10 @@ export default async function SettingsPage() {
           <div className="flex flex-col gap-1.5">
             <p className="text-sm font-medium">Sơ đồ trường (hiện riêng, trước các bước đường vào)</p>
             <ImageField name="mapImage" label="Ảnh sơ đồ trường" defaultValue={event.mapImage} />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <p className="text-sm font-medium">Nhạc nền</p>
+            <MusicField name="music" defaultValue={event.music ?? ""} />
           </div>
           <fieldset className="flex flex-col gap-4">
             <legend className="mb-1 text-sm font-medium">Hướng dẫn đường vào (tối đa 6 bước)</legend>

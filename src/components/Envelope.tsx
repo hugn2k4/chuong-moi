@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { setStored, useStored } from "@/lib/useClient";
 import { brush } from "@/lib/shapes";
 import { CapIcon, Sparkle } from "./Doodles";
 import { IMAGES, SITE } from "@/lib/content";
@@ -47,28 +48,18 @@ export default function Envelope({ addressee, greeting, headline, storageKey }: 
   const [open, setOpen] = useState(false);
   const [gone, setGone] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [ready, setReady] = useState(false);
   const key = `cm-da-mo:${storageKey}`;
+  const seen = useStored(key); // undefined: chưa biết (đang ở máy chủ)
+  const remember = () => setStored(key, "1");
 
+  // Đã từng mở thư thì lần sau vào thẳng nội dung
+  const showing = !hidden && !(seen === "1" && !open);
   useEffect(() => {
-    try {
-      if (localStorage.getItem(key)) setHidden(true);
-    } catch {}
-    setReady(true);
-  }, [key]);
-
-  const remember = () => {
-    try {
-      localStorage.setItem(key, "1");
-    } catch {}
-  };
-
-  useEffect(() => {
-    document.documentElement.style.overflow = hidden ? "" : "hidden";
+    document.documentElement.style.overflow = showing ? "hidden" : "";
     return () => {
       document.documentElement.style.overflow = "";
     };
-  }, [hidden]);
+  }, [showing]);
 
   const close = (hash?: string) => {
     remember();
@@ -79,9 +70,9 @@ export default function Envelope({ addressee, greeting, headline, storageKey }: 
     }, 650);
   };
 
-  if (hidden) return null;
+  if (!showing) return null;
   // Chờ biết khách đã mở thư chưa, tránh phong thư loé lên rồi biến mất
-  if (!ready) return <div className="fixed inset-0 z-40" style={{ background: "#EDE7DA" }} />;
+  if (seen === undefined) return <div className="fixed inset-0 z-40" style={{ background: "#EDE7DA" }} />;
 
   return (
     <div
@@ -162,6 +153,8 @@ export default function Envelope({ addressee, greeting, headline, storageKey }: 
             onClick={() => {
               setOpen(true);
               remember();
+              // Báo cho trình phát nhạc: đây là thao tác của khách nên trình duyệt cho phép phát
+              window.dispatchEvent(new Event("cm:mo-thu"));
             }}
             disabled={open}
             aria-label="Chạm vào dấu sáp để mở thư"

@@ -12,7 +12,7 @@ export default async function GeneralInvite() {
   return (
     <>
       <Envelope storageKey="chung" addressee={GENERIC_VOICE.displayName} greeting="kính gửi mọi người" headline={letter.headline} />
-      <InviteView slug={null} letter={letter} event={event} partySize={1} />
+      <InviteView slug={null} letter={letter} event={event} partySize={1} wishes={(await store.listWishes()).map((w) => ({ id: w.id, name: w.name, message: w.message, createdAt: w.createdAt }))} />
     </>
   );
 }

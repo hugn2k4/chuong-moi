@@ -57,3 +57,13 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Cột sóng nhạc trên nút nhạc nền */
+@keyframes nhac {
+  0%, 100% { height: 30%; }
+  50% { height: 100%; }
+}
+.nhac-cot { height: 40%; animation: nhac 0.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nhac-cot { animation: none; height: 70%; }
+}
