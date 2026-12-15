@@ -1,10 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import { brush, torn } from "@/lib/shapes";
 import { CHAPTERS, IMAGES, SITE } from "@/lib/content";
 import { calendarUrl, formatPhone, rankOf } from "@/lib/personalize";
 import type { EventSettings, TemplateKey } from "@/lib/types";
 import { Arrow, Seal, Sparkle } from "./Doodles";
 import RsvpForm from "./RsvpForm";
+import Reveal from "./Reveal";
+import Countdown from "./Countdown";
+import QuickBar from "./QuickBar";
 
 type Letter = {
   group: string;
@@ -18,11 +22,13 @@ type Letter = {
 
 type Props = { slug: string | null; letter: Letter; event: EventSettings; partySize: number };
 
-function Print({ seed, src, alt, className = "", pos = "50% 50%", pad = 14 }: { seed: number; src: string; alt: string; className?: string; pos?: string; pad?: number }) {
+function Print({ seed, src, alt, className = "", pos = "50% 50%", pad = 14, sizes = "(min-width: 1024px) 460px, 92vw", eager = false }: { seed: number; src: string; alt: string; className?: string; pos?: string; pad?: number; sizes?: string; eager?: boolean }) {
   return (
     <div className={`bong-giay ${className}`}>
       <div className="h-full w-full bg-xanh" style={{ clipPath: brush(seed), padding: pad }}>
-        <img src={src} alt={alt} className="block h-full w-full object-cover" style={{ objectPosition: pos }} />
+        <div className="relative h-full w-full">
+          <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: pos }} {...(eager ? { preload: true, loading: "eager" as const, fetchPriority: "high" as const } : {})} />
+        </div>
       </div>
     </div>
   );
@@ -68,7 +74,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
             <Arrow />
           </div>
           <div className="relative mt-2 aspect-[4/5]">
-            <Print seed={11} src={IMAGES.heroPrint} alt="Giếng trời giảng đường HCMUTE" className="absolute inset-0" pad={16} />
+            <Print seed={11} src={IMAGES.heroPrint} alt="Giếng trời giảng đường HCMUTE" className="absolute inset-0" pad={16} eager />
             {IMAGES.cutout && (
               <img src={IMAGES.cutout} alt={SITE.name} className="absolute inset-x-[8%] bottom-[2%] h-[112%] w-[84%] object-contain object-bottom" style={{ filter: "grayscale(1) sepia(1) hue-rotate(178deg) saturate(2.4) brightness(.85) contrast(1.15)" }} />
             )}
@@ -95,6 +101,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
             <div className="flex flex-wrap gap-2 pt-1">
               <span className="rounded-2xl bg-xanh px-3 py-1.5 text-[13px] font-medium text-giay">{event.timeText}</span>
               <span className="rounded-2xl border border-dashed border-xanh px-3 py-1.5 text-[13px] font-medium">{event.dateText}</span>
+              <Countdown start={event.calendarStart} className="self-center font-tay text-[17px] text-xanh" />
               <span className="rounded-2xl bg-xanh-mo px-3 py-1.5 text-[13px] font-medium">{event.venue}</span>
             </div>
           </Paper>
@@ -112,7 +119,7 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
             <div className="grid grid-cols-2 gap-4">
               {CHAPTERS.map((c, i) => (
                 <div key={c.version} className="flex flex-col gap-1.5">
-                  {c.image ? <Print seed={21 + i} src={c.image} alt={c.title} className="aspect-square" pad={9} /> : <div className="aspect-square bg-xanh-mo" />}
+                  {c.image ? <Print seed={21 + i} src={c.image} alt={c.title} className="aspect-square" pad={9} sizes="(min-width: 640px) 300px, 45vw" /> : <div className="aspect-square bg-xanh-mo" />}
                   <span className="font-mono text-[10px] text-muc-nhat">{c.version} · {c.year}</span>
                   <span className="font-tay text-[19px] leading-none">{c.title}</span>
                   <p className="text-[13px] leading-snug text-muc-nhat">{c.story}</p>
@@ -126,11 +133,15 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
 
       {/* Buổi lễ */}
       <section id="buoi-le" className="mx-auto max-w-[680px] scroll-mt-4 px-4 pb-12">
+        <Reveal>
         <div className="bong-giay">
           <div className="flex flex-col gap-4 bg-xanh px-7 py-9 text-giay sm:px-10" style={{ clipPath: brush(3) }}>
             <p className="font-tay text-xl text-xanh-nhat">hẹn gặp ở đây nha ↓</p>
             <p className="font-serif text-[46px] leading-none">{event.timeText}</p>
-            <p className="self-start border border-dashed border-xanh-nhat px-3 py-1.5 text-sm font-medium">{event.dateText}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="border border-dashed border-xanh-nhat px-3 py-1.5 text-sm font-medium">{event.dateText}</p>
+              <Countdown start={event.calendarStart} className="font-tay text-lg text-xanh-nhat" />
+            </div>
             <div className="pt-1">
               <p className="font-serif text-[25px]">{event.venue}</p>
               <p className="text-sm leading-relaxed text-xanh-mo">
@@ -156,10 +167,12 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
             </a>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <div className="mx-auto max-w-[640px] px-5">
         {/* Đường vào */}
+        <Reveal>
         <section className="pb-12">
           <h2 className="font-serif text-3xl">Đường vào</h2>
           {event.mapImage && (
@@ -203,14 +216,17 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
             })}
           </ol>
         </section>
+        </Reveal>
 
         {/* Xác nhận */}
-        <section className="pb-12" id="xac-nhan">
+        <Reveal>
+        <section className="scroll-mt-6 pb-12" id="xac-nhan">
           <Paper seed={5} className="flex flex-col gap-4 px-6 py-8">
             <h2 className="font-serif text-[28px]">{cap(voice.recipient)} sẽ đến chứ{rankOf(letter.group as TemplateKey) === "tren" ? " ạ?" : "?"}</h2>
             <RsvpForm slug={slug} recipient={voice.recipient} self={voice.self} askName={!slug} defaultPeople={partySize} />
           </Paper>
         </section>
+        </Reveal>
 
         {/* Kết thư */}
         <section className="flex flex-col items-center gap-2 pb-12 text-center">
@@ -227,7 +243,8 @@ export default function InviteView({ slug, letter, event, partySize }: Props) {
         </section>
       </div>
 
-      <footer className="pb-8 text-center font-mono text-[10px] text-muc-nhat">
+      <QuickBar mapsUrl={event.mapsUrl} />
+      <footer className="pb-24 text-center font-mono text-[10px] text-muc-nhat lg:pb-8">
         grad.hungle.me · {SITE.photoCredit}
       </footer>
     </main>

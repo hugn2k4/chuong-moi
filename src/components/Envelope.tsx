@@ -5,7 +5,8 @@ import { brush } from "@/lib/shapes";
 import { CapIcon, Sparkle } from "./Doodles";
 import { IMAGES, SITE } from "@/lib/content";
 
-type Props = { addressee: string; greeting: string; headline: string };
+/** storageKey: ghi nhớ khách đã mở thư, lần sau vào thẳng nội dung */
+type Props = { addressee: string; greeting: string; headline: string; storageKey: string };
 
 const SEAL_PATH = "M40 4C58 3 74 14 76 32C79 50 70 70 52 76C34 81 12 74 6 56C0 38 8 12 26 7C31 5 35 4 40 4Z";
 
@@ -42,10 +43,25 @@ function SealHalf({ side, open }: { side: "l" | "r"; open: boolean }) {
   );
 }
 
-export default function Envelope({ addressee, greeting, headline }: Props) {
+export default function Envelope({ addressee, greeting, headline, storageKey }: Props) {
   const [open, setOpen] = useState(false);
   const [gone, setGone] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [ready, setReady] = useState(false);
+  const key = `cm-da-mo:${storageKey}`;
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(key)) setHidden(true);
+    } catch {}
+    setReady(true);
+  }, [key]);
+
+  const remember = () => {
+    try {
+      localStorage.setItem(key, "1");
+    } catch {}
+  };
 
   useEffect(() => {
     document.documentElement.style.overflow = hidden ? "" : "hidden";
@@ -55,6 +71,7 @@ export default function Envelope({ addressee, greeting, headline }: Props) {
   }, [hidden]);
 
   const close = (hash?: string) => {
+    remember();
     setGone(true);
     setTimeout(() => {
       setHidden(true);
@@ -63,6 +80,8 @@ export default function Envelope({ addressee, greeting, headline }: Props) {
   };
 
   if (hidden) return null;
+  // Chờ biết khách đã mở thư chưa, tránh phong thư loé lên rồi biến mất
+  if (!ready) return <div className="fixed inset-0 z-40" style={{ background: "#EDE7DA" }} />;
 
   return (
     <div
@@ -140,7 +159,10 @@ export default function Envelope({ addressee, greeting, headline }: Props) {
           </svg>
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              setOpen(true);
+              remember();
+            }}
             disabled={open}
             aria-label="Chạm vào dấu sáp để mở thư"
             className="absolute left-[120px] top-[80px] z-[7] h-20 w-20 cursor-pointer"
